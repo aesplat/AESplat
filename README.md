@@ -1,7 +1,7 @@
 <div align="center">
 
 <h1>
-<img src="assets/icon.png" alt="AESplat" width="72" style="vertical-align: middle; margin-right: 12px;"/>AESplat: Advancing Pose-free Feed-forward 3D Gaussian Splatting via Decoupled Appearance Modeling
+AESplat: Advancing Pose-free Feed-forward 3D Gaussian Splatting via Decoupled Appearance Modeling
 </h1>
 
 [🌐 Project Page](https://aesplat.github.io) | [🤗 Model Weights](https://huggingface.co/aesplat/AESplat_ckeckpoints/tree/main) | [📄 Paper](https://arxiv.org/abs/2508.01171)
@@ -20,19 +20,6 @@
 - **🎨 Efficient Decoupled Appearance Modeling**: Zeroth-order SH (view-independent) is derived from input images without training via **I2DC**; higher-order SH (view-dependent) is predicted by a shallow MLP conditioned on two 3D-aware inductive biases, **GVSRE** and **WCM**.
 - **📈 SOTA Rendering Quality**: Consistently outperforms both pose-free and pose-required feed-forward 3DGS methods—e.g., **+0.8 dB** PSNR over NAS3R and **+1.1 dB** over DepthSplat on RealEstate10K—with strong zero-shot generalization to ACID, DL3DV, and ScanNet++.
 
-## 🏗️ Training Framework
-
-Training uses **PyTorch** and a **CUDA** Gaussian rasterizer. The encoder is initialized from a pretrained **VGGT** backbone.
-
-### 💻 Environment
-
-- **Python**: 3.11
-- **PyTorch**: 2.5.1 with CUDA 12.1
-- **Conda** for environment setup
-- **C++ compiler** compatible with the PyTorch CUDA extension (`diff-gaussian-rasterization`)
-
-> **Note**: Install the rasterizer with `--no-build-isolation` so it builds against the PyTorch in this environment.
-
 ## 🚀 Quick Start
 
 ### 📥 Clone the Repository
@@ -45,11 +32,11 @@ cd AESplat
 ### ⚙️ Environment Setup
 
 ```bash
-conda create -n aesplat python=3.11 -y
+conda create -n aesplat python=3.12 -y
 conda activate aesplat
-pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+pip install torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt --no-build-isolation
-pip install -e submodules/diff-gaussian-rasterization --no-build-isolation
+pip install submodules/diff-gaussian-rasterization --no-build-isolation
 ```
 
 ### 🤗 Checkpoints
@@ -63,7 +50,7 @@ Place the weights in `checkpoints/`.
 
 ### 📂 Dataset Organization
 
-Preparation details are in [DATASETS.md](DATASETS.md). The expected layout is:
+We train on **RealEstate10K** and **ACID**, and evaluate zero-shot generalization on **ACID**, **DL3DV**, and **ScanNet++**. Preparation details are in [DATASETS.md](DATASETS.md). The expected layout is:
 
 ```bash
 datasets/
@@ -73,8 +60,9 @@ datasets/
 ├── acid/
 │   ├── train/
 │   └── test/
-└── dl3dv/
-    ├── train/
+├── dl3dv/
+│   └── test/
+└── scannetpp/
     └── test/
 ```
 
