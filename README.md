@@ -76,74 +76,55 @@ dataset.scannetpp.roots=[YOUR_SCANNETPP_PATH]
 
 ## 🎯 Training & Evaluation
 
-### ⚡ Train on RealEstate10K
-
-2 views, 224×224:
+### Training
 
 ```bash
+# RealEstate10K
 python -m src.main +experiment=aesplat/re10k \
     wandb.mode=online wandb.name=aesplat_re10k
-```
 
-### 🎨 Train on ACID
-
-2 views, 224×224:
-
-```bash
+# ACID
 python -m src.main +experiment=aesplat/acid \
     wandb.mode=online wandb.name=aesplat_acid \
     dataset.re10k.roots=[YOUR_ACID_PATH]
 ```
 
-### 📊 Evaluate on RealEstate10K
+### Evaluation
+
+In-domain evaluation and zero-shot generalization (RE10K → ACID / DL3DV / ScanNet++):
 
 ```bash
+# RealEstate10K (in-domain)
 python -m src.main +experiment=aesplat/re10k mode=test wandb.name=re10k \
     dataset/view_sampler@dataset.re10k.view_sampler=evaluation \
     dataset.re10k.view_sampler.index_path=assets/evaluation_index_re10k.json \
     checkpointing.load=./checkpoints/AESplat_RE10K.ckpt \
     test.save_image=false test.save_video=false test.align_pose=false
-```
 
-### 📊 Evaluate on ACID
-
-```bash
+# ACID (in-domain)
 python -m src.main +experiment=aesplat/acid mode=test wandb.name=acid \
     dataset/view_sampler@dataset.re10k.view_sampler=evaluation \
     dataset.re10k.view_sampler.index_path=assets/evaluation_index_acid.json \
     dataset.re10k.roots=[YOUR_ACID_PATH] \
     checkpointing.load=./checkpoints/AESplat_ACID.ckpt \
     test.save_image=false test.save_video=false test.align_pose=false
-```
 
-### 🌍 Cross-dataset Generalization
-
-These runs load `AESplat_RE10K.ckpt` and evaluate zero-shot.
-
-**RealEstate10K → ACID**
-
-```bash
+# RealEstate10K → ACID
 python -m src.main +experiment=aesplat/acid mode=test wandb.name=re10k_acid \
     dataset/view_sampler@dataset.re10k.view_sampler=evaluation \
     dataset.re10k.view_sampler.index_path=assets/evaluation_index_acid.json \
     dataset.re10k.roots=[YOUR_ACID_PATH] \
     checkpointing.load=./checkpoints/AESplat_RE10K.ckpt \
     test.save_image=false test.save_video=false test.align_pose=false
-```
 
-**RealEstate10K → DL3DV**
-
-```bash
+# RealEstate10K → DL3DV
 python -m src.main +experiment=aesplat/dl3dv mode=test wandb.name=dl3dv \
     dataset/view_sampler@dataset.dl3dv.view_sampler=evaluation \
     dataset.dl3dv.view_sampler.index_path=assets/evaluation_index_dl3dv.json \
     checkpointing.load=./checkpoints/AESplat_RE10K.ckpt \
     test.save_image=false test.save_video=false test.align_pose=false
-```
 
-**RealEstate10K → ScanNet++**
-
-```bash
+# RealEstate10K → ScanNet++
 python -m src.main +experiment=aesplat/scannetpp mode=test wandb.name=scannetpp \
     dataset/view_sampler@dataset.scannetpp.view_sampler=evaluation \
     dataset.scannetpp.view_sampler.index_path=assets/evaluation_index_scannetpp.json \
@@ -160,15 +141,6 @@ We follow the [pixelSplat](https://github.com/dcharatan/pixelsplat) camera syste
 | Intrinsics | Normalized. Row 1 is divided by image width, row 2 by image height. |
 | Extrinsics | OpenCV camera-to-world: **+X** right, **+Y** down, **+Z** into the screen. |
 
-## 🎯 Quick Facts
-
-| | AESplat |
-| --- | --- |
-| Ground-truth poses | **Not required** |
-| Inference | **Single forward pass** |
-| Outputs | 3D Gaussians and camera poses |
-| Training resolution | **224×224**, 2 views |
-| Zero-shot evaluation | ACID, DL3DV, ScanNet++ |
 
 ## 🙏 Acknowledgements
 

@@ -46,7 +46,7 @@ Note: ACID shares the RealEstate10K dataloader, so use `dataset.re10k.roots=[YOU
 
 For experiments on RealEstate10K and ACID, we train and evaluate at **224×224** resolution. Data preparation primarily follows [pixelSplat](https://github.com/dcharatan/pixelsplat) and [MVSplat](https://github.com/donydchen/mvsplat).
 
-Please refer to [here](https://github.com/dcharatan/pixelsplat?tab=readme-ov-file#acquiring-datasets) for acquiring the processed 360p dataset (360×640 resolution). ACID is prepared in the same chunk format.
+Please refer to [here](http://schadenfreude.csail.mit.edu:8000/) for acquiring the processed 360p dataset (360×640 resolution). ACID is prepared in the same chunk format.
 
 ## Generalization / test-only datasets
 
