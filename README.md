@@ -4,7 +4,7 @@
 AESplat: Advancing Pose-free Feed-forward 3D Gaussian Splatting via Decoupled Appearance Modeling
 </h1>
 
-[🌐 Project Page](https://aesplat.github.io) | [🤗 Model Weights](https://huggingface.co/aesplat/AESplat_ckeckpoints/tree/main) | [📄 Paper](https://arxiv.org/abs/2508.01171)
+[🌐 Project Page](https://aesplat.github.io) | [🤗 Model Weights](https://huggingface.co/aesplat/AESplat_ckeckpoints/tree/main) | [📄 Paper]()
 
 <br>
 
@@ -144,19 +144,13 @@ We follow the [pixelSplat](https://github.com/dcharatan/pixelsplat) camera syste
 
 ## 🙏 Acknowledgements
 
-This project is built upon [SPFSplatV2](https://github.com/ranrhuang/SPFSplatV2), [SPFSplat](https://github.com/ranrhuang/SPFSplat), [NoPoSplat](https://github.com/cvg/NoPoSplat), [pixelSplat](https://github.com/dcharatan/pixelsplat), [VGGT](https://github.com/facebookresearch/vggt), [DUSt3R](https://github.com/naver/dust3r), and [CroCo](https://github.com/naver/croco). We extend our gratitude to all the authors for their outstanding contributions and excellent repositories!
+This project is built upon [NAS3R](https://github.com/ranrhuang/NAS3R) and [VGGT](https://github.com/facebookresearch/vggt). We extend our gratitude to all the authors for their outstanding contributions and excellent repositories!
 
 ## Citation
 
 If you find this repo useful, please cite:
 
 ```bibtex
-@article{ren2025aesplat,
-  title={AESplat: Advancing Pose-free Feed-forward 3D Gaussian Splatting via Decoupled Appearance Modeling},
-  author={Ren, Shiwei and Liu, Zhiang and Fang, Yongchun and Chen, Hongwei},
-  journal={arXiv preprint arXiv:2508.01171},
-  year={2025}
-}
 ```
 
 ---
