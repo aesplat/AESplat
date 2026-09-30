@@ -4,7 +4,7 @@
 AESplat: Advancing Pose-free Feed-forward 3D Gaussian Splatting via Decoupled Appearance Modeling
 </h1>
 
-[🌐 Project Page](https://aesplat.github.io) | [🤗 Model Weights](https://huggingface.co/aesplat/AESplat_ckeckpoints/tree/main) | [📄 Paper]()
+[🌐 Project Page](https://aesplat.github.io) | [🤗 Model Weights](https://huggingface.co/aesplat/AESplat_ckeckpoints/tree/main) | [📄 Paper](http://arxiv.org/abs/2609.36693)
 
 <br>
 
